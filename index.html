@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVE · Directorio de Ventas Estudiantil</title>
+<style>
+  :root { --brand:#1E63C9; --brand-dark:#154A99; --lila:#EAF1FC; --lila2:#D5E3F9; --ink:#1B2537; --muted:#6B7588; --line:#E2E6EE; --coral:#E0484B; --rose:#FDEBEB; --ok:#1E7B4F; --mint:#E6F5EC; --grey:#F4F7FB; --amber:#FFEDD5; --amber-ink:#9A3412; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--grey); color: var(--ink); padding-bottom: 80px; }
+  header { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; padding: 14px 16px 12px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--brand); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 700; }
+  header .ver { font-size: 11px; opacity: .85; margin-top: 2px; }
+  main { max-width: 560px; margin: 0 auto; padding: 14px 16px 24px; }
+  h2 { font-size: 17px; margin: 2px 0 4px; }
+  .sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; box-shadow: 0 1px 3px rgba(27,37,55,.06); }
+  .tile { width: 52px; height: 52px; border-radius: 12px; background: var(--lila2); color: var(--brand); font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .cuerpo { min-width: 0; }
+  .card h3 { margin: 0 0 2px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+  .precio { color: var(--brand); white-space: nowrap; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chip { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--lila); color: var(--brand-dark); font-weight: 600; }
+  .chip.hora { background: var(--amber); color: var(--amber-ink); }
+  .chip.demo { background: var(--rose); color: #8a1c1c; }
+  .wa { display: block; text-align: center; margin-top: 10px; padding: 9px; border-radius: 10px; background: var(--brand); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
+  .vacio, .error { font-size: 13px; color: var(--muted); text-align: center; padding: 22px; background: #fff; border-radius: 14px; border: 1px dashed var(--line); }
+  .error { color: #8a1c1c; background: var(--rose); border-color: #f3c2c2; }
+  .aviso { font-size: 11.5px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+  .pie { font-size: 11px; color: var(--muted); text-align: center; margin-top: 18px; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(27,37,55,.08); }
+  nav a { flex: 1; padding: 8px 4px 10px; font-size: 11px; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; border-top: 3px solid transparent; }
+  nav a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  nav a.on { color: var(--brand); border-top-color: var(--brand); font-weight: 700; }
+  .hero { background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand) 100%); color: #fff; padding: 6px 16px 22px; position: relative; overflow: hidden; }
+  .hero-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 118px; gap: 10px; align-items: center; }
+  .hero h2 { color: #fff; font-size: 20px; line-height: 1.2; margin: 6px 0 6px; }
+  .hero p { margin: 0; font-size: 12.5px; opacity: .92; line-height: 1.4; }
+  .hero svg { width: 118px; height: 118px; display: block; }
+  .pasos { max-width: 560px; margin: -14px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; position: relative; }
+  .paso { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 8px; text-align: center; font-size: 11px; color: var(--ink); line-height: 1.3; box-shadow: 0 2px 6px rgba(27,37,55,.08); }
+  .paso b { display: block; color: var(--brand); font-size: 11.5px; margin-bottom: 2px; }
+  .paso svg { width: 24px; height: 24px; display: block; margin: 0 auto 4px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile svg { width: 30px; height: 30px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .vacio svg { width: 72px; height: 72px; display: block; margin: 0 auto 8px; fill: none; stroke: #B8C2D3; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .filtros { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+  .filtro { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12px; color: var(--muted); }
+  .filtro.on { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  .actualizar { background: none; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; color: var(--muted); padding: 4px 10px; float: right; }
+
+  section.vista { display: none; } section.vista.on { display: block; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+  input.falta { border: 2px solid var(--coral); background: var(--rose); }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 12px; color: var(--muted); }
+  .check input { width: auto; margin-top: 2px; accent-color: var(--brand); }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 3px 8px rgba(30,99,201,.3); cursor: pointer; }
+  .btn.sec { background: #fff; color: var(--brand); border: 1.5px solid var(--brand); box-shadow: none; font-size: 13px; padding: 8px; margin-top: 8px; }
+  .btn.peligro { background: #fff; color: #8a1c1c; border: 1.5px solid #f3c2c2; box-shadow: none; font-size: 13px; padding: 8px; margin-top: 8px; }
+  .btn:disabled { opacity: .6; }
+  .aviso { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+  .aviso.error { background: var(--rose); color: #8a1c1c; } .aviso.ok { background: var(--mint); color: var(--ok); }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .estado { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+  .estado.pendiente { background: var(--amber); color: var(--amber-ink); } .estado.publicado { background: var(--mint); color: var(--ok); }
+  .estado.retirado, .estado.rechazado { background: #EEF1F6; color: var(--muted); }
+  .item { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .item:last-child { border-bottom: 0; } .item small { color: var(--muted); display: block; font-size: 11.5px; }
+  .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .acciones .btn { margin-top: 0; }
+  .ident { background: var(--lila); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
+  .ident label { margin-top: 4px; }
+  .modo { background: var(--rose); color: #8a1c1c; font-size: 11px; font-weight: 700; padding: 5px 16px; text-align: center; }
+  nav a { cursor: pointer; }
+</style>
+
+</head>
+<body>
+<header>
+  <div class="logo">DVE</div>
+  <div>
+    <h1>Directorio de Ventas Estudiantil</h1>
+    <div class="ver" id="version">Piloto · PMV v1.0</div>
+  </div>
+</header>
+<div class="modo" id="modo" hidden>MODO DEMOSTRACIÓN · sin base conectada · datos ficticios</div>
+
+<!-- ============ VISTA 1 · COMPRAR ============ -->
+<section class="vista on" id="v-comprar">
+<div class="hero"><div class="hero-in">
+  <div>
+    <h2>Lo que se vende hoy en tu campus, en un solo lugar</h2>
+    <p>Qué, cuánto, dónde y hasta qué hora. Lo publican estudiantes, lo revisa la bina y apartas por WhatsApp.</p>
+  </div>
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="14" y="52" width="92" height="50" rx="8" fill="#fff" opacity=".16"/>
+    <path d="M10 54 L22 30 H98 L110 54 Z" fill="#fff" opacity=".9"/>
+    <path d="M10 54 h100" stroke="#fff" stroke-width="2"/>
+    <g fill="#1E63C9"><rect x="18" y="38" width="16" height="16" rx="2" opacity=".25"/><rect x="52" y="38" width="16" height="16" rx="2" opacity=".25"/><rect x="86" y="38" width="16" height="16" rx="2" opacity=".25"/></g>
+    <rect x="24" y="62" width="34" height="40" rx="4" fill="#fff" opacity=".95"/>
+    <rect x="66" y="62" width="34" height="26" rx="4" fill="#fff" opacity=".95"/>
+    <circle cx="41" cy="78" r="9" fill="#FFEDD5"/><path d="M34 78 q7 -9 14 0 q-7 6 -14 0z" fill="#E0484B"/>
+    <rect x="72" y="68" width="22" height="6" rx="3" fill="#D5E3F9"/><rect x="72" y="78" width="14" height="6" rx="3" fill="#D5E3F9"/>
+    <circle cx="96" cy="100" r="11" fill="#25D366"/><path d="M90 104 l2-4 a6 6 0 1 1 3 3z" fill="#fff"/>
+  </svg>
+</div></div>
+<div class="pasos">
+  <div class="paso"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6"/></svg><b>1 · Publica</b>El vendedor llena un formulario de un minuto.</div>
+  <div class="paso"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>2 · Se revisa</b>La bina confirma que esté completo y lo publica.</div>
+  <div class="paso"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><b>3 · Apartas</b>Tocas el botón y le escribes por WhatsApp.</div>
+</div>
+<main>
+  <button class="actualizar" id="btnActualizar">Actualizar</button>
+  <h2 style="margin-top:10px">Hoy en el campus</h2>
+  <p class="sub" id="subtitulo">Ofertas vigentes, revisadas por la bina.</p>
+  <div class="filtros" id="filtros">
+    <button class="filtro on" data-f="todo">Todo</button><button class="filtro" data-f="comida">Comida</button><button class="filtro" data-f="bebida">Bebidas</button><button class="filtro" data-f="otro">Otros</button>
+  </div>
+  <div id="listado"><div class="vacio">Cargando ofertas…</div></div>
+  <p class="aviso-pie" style="font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.4">Al tocar «Apartar por WhatsApp» se abre un chat con el vendedor; su número no se muestra en esta página. El DVE no verifica productos ni pagos: la compra se acuerda entre estudiantes. Las ofertas marcadas <b>DEMO</b> son de demostración, no ventas reales.</p>
+  <p class="pie">DVE es un proyecto estudiantil independiente (Integradora 10° A, Bina 01). No es un servicio oficial de la universidad. Piloto: UTHH.</p>
+</main>
+</section>
+
+<!-- ============ VISTA 2 · VENDER (código + PIN) ============ -->
+<section class="vista" id="v-vender">
+<main>
+  <h2>Publica tu venta de hoy</h2>
+  <p class="sub">Solo lo necesario: qué, cuánto, dónde y hasta qué hora. Tu WhatsApp no se muestra en el listado.</p>
+  <div class="ident">
+    <div class="fila2">
+      <div><label for="codigo">Código de vendedor</label><input id="codigo" placeholder="V01" autocapitalize="characters" maxlength="6"></div>
+      <div><label for="pin">PIN</label><input id="pin" inputmode="numeric" type="password" placeholder="4 dígitos" maxlength="4"></div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin:6px 0 0">Te los dio la bina al aceptar participar. ¿No los tienes? Escríbenos.</p>
+  </div>
+  <div id="form-oferta">
+    <label for="producto">Producto</label><input id="producto" placeholder="Ej. Roles de canela" maxlength="60">
+    <div class="fila2">
+      <div><label for="precio">Precio (MXN)</label><input id="precio" inputmode="decimal" placeholder="Ej. 35"></div>
+      <div><label for="cierre">Disponible hasta</label><input id="cierre" type="time"></div>
+    </div>
+    <label for="lugar">Dónde entregas</label>
+    <select id="lugar"><option value="">Elige…</option><option>Edificio A</option><option>Edificio B</option><option>Edificio C</option><option>Edificio D</option><option>Edificio G</option><option>Cafetería</option><option>Explanada</option><option value="Otro (se acuerda al apartar)">Otro (se acuerda al apartar)</option></select>
+    <label for="wa">WhatsApp para apartar</label><input id="wa" inputmode="tel" placeholder="10 dígitos" maxlength="10">
+    <div class="check"><input id="acepto" type="checkbox"><span>Acepto que mi oferta se publique hoy en el DVE y que los compradores me escriban a este WhatsApp. Puedo retirarla cuando quiera.</span></div>
+    <button class="btn" id="btnPublicar">Publicar hoy</button>
+    <div id="msgVender"></div>
+  </div>
+  <h2 style="margin-top:18px">Mis ofertas de hoy</h2>
+  <p class="sub">Aquí ves si ya se publicó. Si se te acaba antes de la hora, retírala.</p>
+  <div class="panel" id="misOfertas"><span style="font-size:13px;color:var(--muted)">Escribe tu código y PIN y toca «Ver mis ofertas».</span></div>
+  <button class="btn sec" id="btnMis">Ver mis ofertas</button>
+</main>
+</section>
+
+<!-- ============ VISTA 3 · BINA (clave del equipo) ============ -->
+<section class="vista" id="v-bina">
+<main>
+  <h2>Revisión de la bina</h2>
+  <p class="sub">Operación manual declarada: la bina revisa cada oferta antes de publicarla y anota la ayuda.</p>
+  <div class="ident">
+    <div class="fila2">
+      <div><label for="claveBina">Clave del equipo</label><input id="claveBina" type="password" placeholder="clave"></div>
+      <div><label for="quien">Quién revisa</label><input id="quien" placeholder="Inicial (J, A, C)" maxlength="3"></div>
+    </div>
+    <button class="btn sec" id="btnEntrarBina">Entrar</button>
+  </div>
+  <div id="panelBina"></div>
+</main>
+</section>
+
+<nav>
+  <a data-v="comprar" class="on"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h11l2-8H7M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>Comprar</a>
+  <a data-v="vender"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Vender hoy</a>
+  <a data-v="bina"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Bina</a>
+</nav>
+
+<script type="module">
+/* CONFIGURACIÓN: VERSION, SUPABASE_URL y SUPABASE_KEY se editan en config.js (ahí se explica cada una).
+   Si SUPABASE_URL y SUPABASE_KEY quedan vacías, la página corre en MODO DEMOSTRACIÓN (datos en memoria). */
+import { VERSION, SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+
+const $ = (id) => document.getElementById(id);
+const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const horaMX = () => new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Mexico_City" });
+const minutosDe = (hhmm) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(hhmm || "")); return m ? +m[1] * 60 + +m[2] : null; };
+
+/* ---------- Capa de datos: demostración (memoria) o Supabase (RPC) ---------- */
+let api;
+if (SUPABASE_URL && SUPABASE_KEY) {
+  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+  const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+  const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(error.message); return data; };
+  api = {
+    listado: () => rpc("listado_hoy"),
+    apartar: (id) => rpc("apartar", { p_id: id }),
+    publicar: (o) => rpc("publicar_oferta", { p_codigo: o.codigo, p_pin: o.pin, p_producto: o.producto, p_precio: o.precio, p_lugar: o.lugar, p_cierre: o.cierre, p_whatsapp: o.whatsapp, p_acepto: o.acepto }),
+    mis: (codigo, pin) => rpc("mis_ofertas", { p_codigo: codigo, p_pin: pin }),
+    retirar: (codigo, pin, id) => rpc("retirar_oferta", { p_codigo: codigo, p_pin: pin, p_id: id }),
+    binaPendientes: (clave) => rpc("bina_pendientes", { p_clave: clave }),
+    binaResolver: (clave, id, estado, quien, minutos, nota) => rpc("bina_resolver", { p_clave: clave, p_id: id, p_estado: estado, p_quien: quien, p_minutos: minutos, p_nota: nota }),
+    binaExportar: (clave) => rpc("bina_exportar", { p_clave: clave }),
+  };
+} else {
+  // MODO DEMOSTRACIÓN: mismas reglas, datos en memoria. Vendedores: DEMO1/0000 y V01/1234. Clave bina: "bina".
+  $("modo").hidden = false;
+  const vendedores = { DEMO1: "0000", V01: "1234" };
+  const ofertas = [
+    { id: 1, codigo: "DEMO1", producto: "Roles de canela", precio: 35, lugar: "Edificio G", cierre: "23:59", whatsapp: "0000000000", estado: "publicado", hora: "08:41", aprobada_por: "J", minutos_ayuda: 0 },
+    { id: 2, codigo: "DEMO1", producto: "Café de olla", precio: 15, lugar: "Edificio A", cierre: "23:59", whatsapp: "0000000000", estado: "publicado", hora: "08:47", aprobada_por: "J", minutos_ayuda: 0 },
+    { id: 3, codigo: "V01", producto: "Chilaquiles", precio: 45, lugar: "Edificios A–D", cierre: "23:59", whatsapp: "0000000000", estado: "pendiente", hora: "09:12", aprobada_por: null, minutos_ayuda: 0 },
+  ];
+  let sig = 4;
+  const ok = (c, p) => vendedores[String(c).toUpperCase().trim()] === p;
+  const vigente = (o) => o.estado === "publicado" && (minutosDe(o.cierre) ?? -1) >= minutosDe(horaMX());
+  api = {
+    listado: async () => ofertas.filter(vigente).map(({ id, codigo, producto, precio, lugar, cierre }) => ({ id, codigo, producto, precio, lugar, cierre })),
+    apartar: async (id) => { const o = ofertas.find((x) => x.id === id && vigente(x)); if (o) o.toques = (o.toques || 0) + 1; return o ? "https://wa.me/52" + o.whatsapp + "?text=" + encodeURIComponent("Hola, vi tu oferta en el DVE: " + o.producto + ". ¿Me apartas una?") : null; },
+    publicar: async (o) => {
+      if (!ok(o.codigo, o.pin)) return { ok: false, error: "Código o PIN incorrectos." };
+      if (!o.acepto) return { ok: false, error: "Falta aceptar la publicación." };
+      if (!o.cierre) return { ok: false, error: "Falta la hora de cierre." };
+      if (minutosDe(o.cierre) <= minutosDe(horaMX())) return { ok: false, error: "La hora de cierre ya pasó." };
+      if (!/^[0-9]{10}$/.test(o.whatsapp) || !(o.precio > 0) || !o.producto || !o.lugar) return { ok: false, error: "Revisa producto, precio, lugar o WhatsApp (10 dígitos)." };
+      const n = { id: sig++, codigo: o.codigo.toUpperCase().trim(), producto: o.producto, precio: o.precio, lugar: o.lugar, cierre: o.cierre, whatsapp: o.whatsapp, estado: "pendiente", hora: horaMX(), aprobada_por: null, minutos_ayuda: 0 };
+      ofertas.push(n); return { ok: true, id: n.id, hora: n.hora };
+    },
+    mis: async (c, p) => ok(c, p) ? ofertas.filter((o) => o.codigo === c.toUpperCase().trim()).map(({ id, producto, precio, lugar, cierre, estado, hora }) => ({ id, producto, precio, lugar, cierre, estado, hora })).reverse() : [],
+    retirar: async (c, p, id) => { const o = ofertas.find((x) => x.id === id && x.codigo === c.toUpperCase().trim()); if (!ok(c, p) || !o) return false; o.estado = "retirado"; return true; },
+    binaPendientes: async (clave) => clave === "bina" ? ofertas.map((o) => ({ ...o })).sort((a, b) => (b.estado === "pendiente") - (a.estado === "pendiente")) : [],
+    binaResolver: async (clave, id, estado, quien, minutos, nota) => { const o = ofertas.find((x) => x.id === id); if (clave !== "bina" || !o) return false; Object.assign(o, { estado, aprobada_por: quien, minutos_ayuda: minutos || 0, nota_bina: nota }); return true; },
+    binaExportar: async (clave) => clave === "bina" ? ofertas.map(({ whatsapp, toques, ...r }) => ({ ...r, toques_apartar: toques || 0 })) : [],
+  };
+}
+
+/* ---------- Navegación entre vistas ---------- */
+document.querySelectorAll("nav a").forEach((a) => a.onclick = () => {
+  document.querySelectorAll("nav a").forEach((x) => x.classList.toggle("on", x === a));
+  document.querySelectorAll("section.vista").forEach((s) => s.classList.toggle("on", s.id === "v-" + a.dataset.v));
+  window.scrollTo(0, 0);
+  if (a.dataset.v === "comprar") cargarListado();
+});
+
+/* ---------- Vista 1 · Comprar ---------- */
+const ICONOS = {
+  comida: '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>',
+  dulce:  '<svg viewBox="0 0 24 24"><path d="M6 10h12l-1.5 10h-9zM5 10a7 7 0 0 1 14 0M12 3v2"/></svg>',
+  bebida: '<svg viewBox="0 0 24 24"><path d="M6 8h11l-1 12H7zM17 10h2a2 2 0 0 1 0 4h-2M9 8l1-4h5l1 4"/></svg>',
+  otro:   '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+};
+function categoria(producto) {
+  const t = String(producto || "").toLowerCase();
+  if (/caf|t[eé]\b|agua|jugo|refresco|bebida|licuado|frapp|soda|malteada|atole|chocolate caliente/.test(t)) return "bebida";
+  if (/rol|pan|pastel|galleta|brownie|gelatina|fresa|postre|dulce|cuernito|dona|flan|pay\b|pays\b/.test(t)) return "dulce";
+  if (/chilaquil|taco|torta|baguet|papas|tamal|gordita|enchilada|quesadilla|hamburgues|hot ?dog|sandwich|sándwich|ensalada|empanada|elote|burrito|pizza|sushi|comida|desayuno|lonche|milanesa/.test(t)) return "comida";
+  return "otro";
+}
+const ILUSTRACION_VACIO = '<svg viewBox="0 0 72 72"><rect x="10" y="22" width="52" height="38" rx="6"/><path d="M10 30h52M22 22v-6h28v6M28 44h16"/></svg>';
+let filtroActivo = "todo", ultimas = [];
+function tarjeta(o) {
+  const cat = categoria(o.producto), esDemo = /^demo/i.test(o.codigo || "");
+  return '<div class="card" data-cat="' + cat + '"><div class="tile">' + ICONOS[cat] + '</div><div class="cuerpo"><h3>' + escapar(o.producto) +
+    '<span class="precio">$' + escapar(o.precio) + '</span></h3><div class="chips"><span class="chip">' + escapar(o.lugar) + '</span><span class="chip hora">hasta ' + escapar(o.cierre) +
+    '</span><span class="chip">Vendedor ' + escapar(o.codigo) + "</span>" + (esDemo ? '<span class="chip demo">DEMO</span>' : "") + "</div></div>" +
+    '<button class="wa" data-apartar="' + o.id + '">Apartar por WhatsApp</button></div>';
+}
+function pintarListado(ofertas) {
+  ultimas = ofertas;
+  const grupo = (c) => (c === "dulce" ? "comida" : c);
+  const visibles = filtroActivo === "todo" ? ofertas : ofertas.filter((o) => grupo(categoria(o.producto)) === filtroActivo);
+  $("listado").innerHTML = visibles.length ? visibles.map(tarjeta).join("")
+    : '<div class="vacio">' + ILUSTRACION_VACIO + (ofertas.length ? "No hay ofertas de este tipo ahora mismo." : "Por ahora no hay ofertas vigentes.<br>Las ventas se publican en la mañana; vuelve a revisar más tarde.") + "</div>";
+  $("subtitulo").textContent = ofertas.length + " oferta(s) vigente(s) · actualizado " + horaMX();
+  document.querySelectorAll("[data-apartar]").forEach((b) => b.onclick = async () => {
+    b.disabled = true;
+    try { const url = await api.apartar(+b.dataset.apartar); if (url) window.open(url, "_blank", "noopener"); else { b.textContent = "Esta oferta ya no está disponible"; await cargarListado(); } }
+    catch (e) { b.textContent = "No se pudo abrir WhatsApp. Intenta de nuevo."; }
+    b.disabled = false;
+  });
+}
+async function cargarListado() {
+  try { pintarListado(await api.listado()); }
+  catch (e) { $("listado").innerHTML = '<div class="error">No se pudo cargar el listado. Revisa tu conexión o inténtalo en un momento.<br><small>' + escapar(e.message) + "</small></div>"; }
+}
+$("btnActualizar").onclick = cargarListado;
+document.querySelectorAll(".filtro").forEach((b) => b.onclick = () => { filtroActivo = b.dataset.f; document.querySelectorAll(".filtro").forEach((x) => x.classList.toggle("on", x === b)); pintarListado(ultimas); });
+
+/* ---------- Vista 2 · Vender ---------- */
+const aviso = (id, texto, tipo) => { $(id).innerHTML = texto ? '<div class="aviso ' + tipo + '">' + texto + "</div>" : ""; };
+$("btnPublicar").onclick = async () => {
+  const campos = { codigo: $("codigo").value.trim(), pin: $("pin").value.trim(), producto: $("producto").value.trim(), precio: parseFloat($("precio").value), lugar: $("lugar").value, cierre: $("cierre").value, whatsapp: $("wa").value.replace(/\D/g, ""), acepto: $("acepto").checked };
+  // Comprobación básica en la página (la base vuelve a validar todo).
+  const faltan = [["codigo", !campos.codigo], ["pin", !/^\d{4}$/.test(campos.pin)], ["producto", !campos.producto], ["precio", !(campos.precio > 0)], ["lugar", !campos.lugar], ["cierre", !campos.cierre], ["wa", !/^\d{10}$/.test(campos.whatsapp)]];
+  faltan.forEach(([id, falta]) => $(id).classList.toggle("falta", falta));
+  if (faltan.some(([, f]) => f)) { aviso("msgVender", "Falta o está mal un dato: revisa los campos marcados.", "error"); return; }
+  if (!campos.acepto) { aviso("msgVender", "Marca la casilla para publicar.", "error"); return; }
+  $("btnPublicar").disabled = true;
+  try {
+    const r = await api.publicar(campos);
+    if (!r.ok) aviso("msgVender", escapar(r.error), "error");
+    else { aviso("msgVender", "Recibido a las " + r.hora + ". La bina lo revisa y lo publica en unos minutos. Si falta algo, te escribimos por WhatsApp.", "ok"); ["producto", "precio", "cierre"].forEach((id) => $(id).value = ""); $("lugar").value = ""; $("acepto").checked = false; await verMis(); }
+  } catch (e) { aviso("msgVender", "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.", "error"); }
+  $("btnPublicar").disabled = false;
+};
+async function verMis() {
+  const codigo = $("codigo").value.trim(), pin = $("pin").value.trim();
+  if (!codigo || !pin) { $("misOfertas").innerHTML = '<span style="font-size:13px;color:var(--muted)">Escribe tu código y PIN.</span>'; return; }
+  try {
+    const mias = await api.mis(codigo, pin);
+    $("misOfertas").innerHTML = mias.length ? mias.map((o) => '<div class="item"><div><b>' + escapar(o.producto) + "</b> · $" + escapar(o.precio) + '<small>' + escapar(o.lugar) + " · hasta " + escapar(o.cierre) + " · enviada " + escapar(o.hora) + '</small></div><div><span class="estado ' + escapar(o.estado) + '">' + escapar(o.estado) + "</span>" +
+      (o.estado === "pendiente" || o.estado === "publicado" ? '<br><button class="btn peligro" data-retirar="' + o.id + '" style="margin-top:4px;padding:4px 8px;font-size:11px">Ya se acabó</button>' : "") + "</div></div>").join("")
+      : '<span style="font-size:13px;color:var(--muted)">No tienes ofertas hoy (o el código/PIN no coinciden).</span>';
+    document.querySelectorAll("[data-retirar]").forEach((b) => b.onclick = async () => { await api.retirar(codigo, pin, +b.dataset.retirar); await verMis(); });
+  } catch (e) { $("misOfertas").innerHTML = '<div class="aviso error">No se pudo consultar.</div>'; }
+}
+$("btnMis").onclick = verMis;
+
+/* ---------- Vista 3 · Bina ---------- */
+async function pintarBina() {
+  const clave = $("claveBina").value, quien = $("quien").value.trim().toUpperCase();
+  let filas;
+  try { filas = await api.binaPendientes(clave); } catch (e) { $("panelBina").innerHTML = '<div class="aviso error">No se pudo consultar.</div>'; return; }
+  if (!filas.length) { $("panelBina").innerHTML = '<div class="aviso error">Clave incorrecta o no hay ofertas hoy.</div>'; return; }
+  const pend = filas.filter((o) => o.estado === "pendiente"), otras = filas.filter((o) => o.estado !== "pendiente");
+  const fila = (o) => '<div class="panel"><div class="item" style="border:0;padding:0"><div><b>' + escapar(o.producto) + "</b> · $" + escapar(o.precio) + '<small>' + escapar(o.codigo) + " · " + escapar(o.lugar) + " · hasta " + escapar(o.cierre) + " · enviada " + escapar(o.hora) + (o.whatsapp ? " · WA " + escapar(o.whatsapp) : "") + (o.estado === "publicado" ? " · toques de apartar: " + (o.toques_apartar ?? o.toques ?? 0) : "") + '</small></div><span class="estado ' + escapar(o.estado) + '">' + escapar(o.estado) + "</span></div>" +
+    (o.estado === "pendiente" ? '<div class="fila2" style="margin-top:8px"><input data-min="' + o.id + '" inputmode="numeric" placeholder="Minutos de ayuda (0)"><input data-nota="' + o.id + '" placeholder="Nota (sin datos personales)"></div><div class="acciones"><button class="btn" data-res="publicado" data-id="' + o.id + '">Publicar</button><button class="btn peligro" data-res="rechazado" data-id="' + o.id + '">Rechazar</button></div>' : "") + "</div>";
+  $("panelBina").innerHTML = "<h2>Por revisar (" + pend.length + ")</h2>" + (pend.map(fila).join("") || '<div class="vacio">Nada pendiente.</div>') + "<h2>Resueltas hoy (" + otras.length + ")</h2>" + otras.map(fila).join("") +
+    '<button class="btn sec" id="btnExportar">Descargar registro del día (CSV, sin teléfonos)</button>';
+  document.querySelectorAll("[data-res]").forEach((b) => b.onclick = async () => {
+    const id = +b.dataset.id, min = parseInt(document.querySelector('[data-min="' + id + '"]').value, 10) || 0, nota = document.querySelector('[data-nota="' + id + '"]').value;
+    if (!quien) { alert("Escribe tu inicial en «Quién revisa»."); return; }
+    await api.binaResolver(clave, id, b.dataset.res, quien, min, nota); await pintarBina();
+  });
+  $("btnExportar").onclick = async () => {
+    const datos = await api.binaExportar(clave); if (!datos.length) return;
+    const cols = Object.keys(datos[0]); const csv = [cols.join(",")].concat(datos.map((r) => cols.map((c) => '"' + String(r[c] ?? "").replace(/"/g, '""') + '"').join(","))).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = "dve_registro_" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+  };
+}
+$("btnEntrarBina").onclick = pintarBina;
+
+$("version").textContent = "Piloto · PMV " + VERSION;
+cargarListado();
+setInterval(() => { if ($("v-comprar").classList.contains("on")) cargarListado(); }, 60000);
+</script>
+</body>
+</html>
