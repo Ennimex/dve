@@ -4,7 +4,7 @@ Página web donde los estudiantes que venden algo en el campus (comida, bebidas,
 
 **Qué prueba este PMV:** que con las ventas del día reunidas en un listado revisado, los compradores encuentren lo que hay y aparten, y cuánto trabajo manual le cuesta a la bina operarlo. Para medirlo se registran dos datos: los toques de «Apartar» de cada oferta y los minutos de ayuda que anota la bina al revisar.
 
-Piloto: UTHH · Integradora 10° A, Bina 01 · versión actual: **v1.1** (ver [VERSIONES.md](VERSIONES.md)).
+Integradora 10° A, Bina 01 · versión actual: **v1.1** (ver [VERSIONES.md](VERSIONES.md)).
 
 > **Aviso:** DVE es un proyecto estudiantil independiente. **No es un servicio oficial de la universidad.** El DVE no verifica productos ni pagos: la compra se acuerda entre estudiantes.
 
