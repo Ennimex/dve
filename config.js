@@ -8,6 +8,6 @@
    NUNCA pongas aquí la clave secret / service_role ni la contraseña de la base:
    este archivo es público en el repositorio y en GitHub Pages.
    ============================================================ */
-export const VERSION = "v1.0 · 2026-11-29";
+export const VERSION = "v1.1 · 2026-12-01";
 export const SUPABASE_URL = "https://bltmhqnatmmfglzvyyma.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_6_fmggbquVSbW73YPfhWcw_9yr8g4VP";

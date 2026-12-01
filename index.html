@@ -5,129 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DVE · Directorio de Ventas Estudiantil</title>
 <style>
-  :root { --brand:#1E63C9; --brand-dark:#154A99; --lila:#EAF1FC; --lila2:#D5E3F9; --ink:#1B2537; --muted:#6B7588; --line:#E2E6EE; --coral:#E0484B; --rose:#FDEBEB; --ok:#1E7B4F; --mint:#E6F5EC; --grey:#F4F7FB; --amber:#FFEDD5; --amber-ink:#9A3412; }
+  :root { --green:#183c31; --green-2:#24523f; --lime:#dceba7; --lime-2:#edf0e1; --cream:#f8f7ef; --ink:#1d342c; --muted:#40594d; --line:#d9ded1; --red:#a12222; --rose:#fbe9e7; --amber:#fff1cf; --amber-ink:#6b4e00; --ok:#1e5f3f; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--grey); color: var(--ink); padding-bottom: 80px; }
-  header { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; padding: 14px 16px 12px; display: flex; align-items: center; gap: 12px; }
-  .logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--brand); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
-  header h1 { font-size: 17px; margin: 0; font-weight: 700; }
-  header .ver { font-size: 11px; opacity: .85; margin-top: 2px; }
-  main { max-width: 560px; margin: 0 auto; padding: 14px 16px 24px; }
-  h2 { font-size: 17px; margin: 2px 0 4px; }
-  .sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; box-shadow: 0 1px 3px rgba(27,37,55,.06); }
-  .tile { width: 52px; height: 52px; border-radius: 12px; background: var(--lila2); color: var(--brand); font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; }
-  .cuerpo { min-width: 0; }
-  .card h3 { margin: 0 0 2px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
-  .precio { color: var(--brand); white-space: nowrap; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-  .chip { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--lila); color: var(--brand-dark); font-weight: 600; }
-  .chip.hora { background: var(--amber); color: var(--amber-ink); }
-  .chip.demo { background: var(--rose); color: #8a1c1c; }
-  .wa { display: block; text-align: center; margin-top: 10px; padding: 9px; border-radius: 10px; background: var(--brand); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
-  .vacio, .error { font-size: 13px; color: var(--muted); text-align: center; padding: 22px; background: #fff; border-radius: 14px; border: 1px dashed var(--line); }
-  .error { color: #8a1c1c; background: var(--rose); border-color: #f3c2c2; }
-  .aviso { font-size: 11.5px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
-  .pie { font-size: 11px; color: var(--muted); text-align: center; margin-top: 18px; }
-  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(27,37,55,.08); }
-  nav a { flex: 1; padding: 8px 4px 10px; font-size: 11px; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; border-top: 3px solid transparent; }
-  nav a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  nav a.on { color: var(--brand); border-top-color: var(--brand); font-weight: 700; }
-  .hero { background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand) 100%); color: #fff; padding: 6px 16px 22px; position: relative; overflow: hidden; }
-  .hero-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 118px; gap: 10px; align-items: center; }
-  .hero h2 { color: #fff; font-size: 20px; line-height: 1.2; margin: 6px 0 6px; }
-  .hero p { margin: 0; font-size: 12.5px; opacity: .92; line-height: 1.4; }
-  .hero svg { width: 118px; height: 118px; display: block; }
-  .pasos { max-width: 560px; margin: -14px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; position: relative; }
-  .paso { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 8px; text-align: center; font-size: 11px; color: var(--ink); line-height: 1.3; box-shadow: 0 2px 6px rgba(27,37,55,.08); }
-  .paso b { display: block; color: var(--brand); font-size: 11.5px; margin-bottom: 2px; }
-  .paso svg { width: 24px; height: 24px; display: block; margin: 0 auto 4px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .tile svg { width: 30px; height: 30px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .vacio svg { width: 72px; height: 72px; display: block; margin: 0 auto 8px; fill: none; stroke: #B8C2D3; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .filtros { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
-  .filtro { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12px; color: var(--muted); }
-  .filtro.on { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
-  .actualizar { background: none; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; color: var(--muted); padding: 4px 10px; float: right; }
-
+  html { color-scheme: light; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--cream); padding-bottom: 76px; }
+  .shell { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+  h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; }
+  h3 { font-size: 1.12rem; }
+  p { margin: 0; }
+  /* barra superior */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
+  .brand { display: flex; align-items: center; gap: .6rem; line-height: 1.1; font-weight: 700; }
+  .brand .logo { color: #fff; background: var(--green); padding: .55rem .5rem; border-radius: 9px; font-weight: 850; font-size: .95rem; letter-spacing: .02em; }
+  .brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; }
+  .ver { font-size: .72rem; color: var(--muted); }
+  .navlinks { display: none; gap: .4rem; }
+  .navlinks a { text-decoration: none; font-weight: 650; padding: .5rem .8rem; border-radius: 8px; color: var(--ink); cursor: pointer; }
+  .navlinks a.on { background: var(--green); color: #fff; }
+  .modo { background: var(--rose); color: var(--red); font-size: .78rem; font-weight: 700; padding: .35rem 1rem; text-align: center; }
+  /* vistas */
   section.vista { display: none; } section.vista.on { display: block; }
-  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
-  input, select { width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
-  input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
-  input.falta { border: 2px solid var(--coral); background: var(--rose); }
-  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 12px; color: var(--muted); }
-  .check input { width: auto; margin-top: 2px; accent-color: var(--brand); }
-  .btn { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 3px 8px rgba(30,99,201,.3); cursor: pointer; }
-  .btn.sec { background: #fff; color: var(--brand); border: 1.5px solid var(--brand); box-shadow: none; font-size: 13px; padding: 8px; margin-top: 8px; }
-  .btn.peligro { background: #fff; color: #8a1c1c; border: 1.5px solid #f3c2c2; box-shadow: none; font-size: 13px; padding: 8px; margin-top: 8px; }
+  /* héroe */
+  .hero { display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 18px; background: var(--green); color: #f9fbf1; margin-top: .4rem; }
+  .hero-text { padding: clamp(1.3rem, 4vw, 2.6rem); }
+  .eyebrow { font-size: .74rem; letter-spacing: .14em; font-weight: 780; color: var(--lime); text-transform: uppercase; }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; margin: .45rem 0 .8rem; color: #fff; }
+  .hero p { max-width: 36ch; color: #dce6d9; font-size: .95rem; }
+  .hero .cta { display: inline-flex; margin-top: 1.1rem; background: var(--lime); color: #193329; border: 0; border-radius: 8px; padding: .6rem 1rem; font: inherit; font-weight: 720; cursor: pointer; }
+  .hero-photo { min-height: 11rem; background: url("hero.jpg") center/cover no-repeat #e8ead8; position: relative; }
+  .hero-photo span { position: absolute; right: .6rem; bottom: .5rem; font-size: .68rem; background: rgba(0,0,0,.45); color: #fff; padding: .15rem .45rem; border-radius: 4px; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .9rem 0 1.4rem; }
+  .paso { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .7rem .6rem; font-size: .8rem; line-height: 1.3; }
+  .paso b { display: block; color: var(--green); font-size: .82rem; margin-bottom: .15rem; }
+  .paso svg { width: 22px; height: 22px; display: block; margin-bottom: .3rem; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* listado */
+  .list-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+  .list-heading p { color: var(--muted); font-size: .85rem; }
+  .actualizar { background: #fff; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .78rem; color: var(--muted); padding: .3rem .8rem; cursor: pointer; }
+  .filtros { display: flex; gap: .45rem; flex-wrap: wrap; margin: 0 0 .9rem; }
+  .filtro { border: 1px solid #83958a; background: #fff; border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .82rem; color: var(--ink); cursor: pointer; }
+  .filtro.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+  .catalogo { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+  .card-photo { aspect-ratio: 2.4; background: var(--lime-2); display: flex; align-items: center; justify-content: center; }
+  .card-photo svg { width: 46px; height: 46px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .card-body { display: grid; gap: .3rem; padding: .9rem 1rem 1rem; }
+  .category { color: #406252; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; display: flex; justify-content: space-between; }
+  .category .demo { background: var(--rose); color: var(--red); padding: .05rem .4rem; border-radius: 4px; letter-spacing: 0; }
+  .price { font-weight: 800; font-size: 1rem; }
+  .meta { font-size: .88rem; color: var(--muted); }
+  .meta b { color: var(--amber-ink); background: var(--amber); padding: .05rem .4rem; border-radius: 4px; font-weight: 700; }
+  .wa { margin-top: .5rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--green); border-radius: 8px; padding: .55rem 1rem; background: var(--green); color: #fff; font: inherit; font-weight: 720; cursor: pointer; width: 100%; }
+  .wa:disabled { opacity: .6; }
+  .vacio, .error { padding: 1.3rem; background: #fff; border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); font-size: .9rem; }
+  .vacio svg { width: 64px; height: 64px; display: block; margin: 0 auto .4rem; fill: none; stroke: #9fb0a6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .error { color: var(--red); background: var(--rose); border-color: #f0c7c2; }
+  .aviso-pie { font-size: .8rem; color: var(--muted); margin-top: 1rem; line-height: 1.45; }
+  .pie { font-size: .76rem; color: var(--muted); text-align: center; margin: 1.3rem 0 .5rem; }
+  /* formularios */
+  main { padding: .4rem 0 1.5rem; }
+  .sub { color: var(--muted); font-size: .9rem; margin: .25rem 0 .9rem; }
+  label { display: block; font-weight: 680; font-size: .85rem; margin: .7rem 0 .25rem; }
+  input, select { width: 100%; min-height: 42px; padding: .48rem .65rem; border: 1px solid #83958a; background: #fff; color: var(--ink); border-radius: 7px; font: inherit; }
+  input:focus, select:focus { outline: 3px solid #246c8c; outline-offset: 2px; }
+  input.falta { border: 2px solid var(--red); background: var(--rose); }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .check { display: flex; gap: .5rem; align-items: flex-start; font-size: .82rem; margin-top: .8rem; color: var(--muted); }
+  .check input { width: auto; min-height: auto; margin-top: .2rem; accent-color: var(--green); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: .9rem; padding: .65rem 1rem; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #fff; font: inherit; font-weight: 720; cursor: pointer; }
+  .btn.sec { background: #fff; color: var(--green); }
+  .btn.peligro { background: #fff; color: var(--red); border-color: #f0c7c2; }
   .btn:disabled { opacity: .6; }
-  .aviso { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
-  .aviso.error { background: var(--rose); color: #8a1c1c; } .aviso.ok { background: var(--mint); color: var(--ok); }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-  .estado { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
-  .estado.pendiente { background: var(--amber); color: var(--amber-ink); } .estado.publicado { background: var(--mint); color: var(--ok); }
-  .estado.retirado, .estado.rechazado { background: #EEF1F6; color: var(--muted); }
-  .item { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
-  .item:last-child { border-bottom: 0; } .item small { color: var(--muted); display: block; font-size: 11.5px; }
-  .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-  .acciones .btn { margin-top: 0; }
-  .ident { background: var(--lila); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
-  .ident label { margin-top: 4px; }
-  .modo { background: var(--rose); color: #8a1c1c; font-size: 11px; font-weight: 700; padding: 5px 16px; text-align: center; }
-  nav a { cursor: pointer; }
+  .aviso { margin-top: .7rem; padding: .7rem .9rem; border-radius: 9px; font-size: .9rem; }
+  .aviso.error { background: var(--rose); color: var(--red); text-align: left; border: 0; padding: .7rem .9rem; } .aviso.ok { background: var(--lime-2); color: var(--ok); }
+  .panel, .ident { background: var(--lime-2); border: 1px solid var(--line); border-radius: 13px; padding: .9rem 1rem; margin-bottom: .7rem; }
+  .panel { background: #fff; }
+  .ident label { margin-top: .3rem; }
+  .estado { font-size: .72rem; padding: .15rem .5rem; border-radius: 999px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .estado.pendiente { background: var(--amber); color: var(--amber-ink); } .estado.publicado { background: var(--lime); color: #193329; }
+  .estado.retirado, .estado.rechazado { background: #e9ece4; color: var(--muted); }
+  .item { display: flex; justify-content: space-between; gap: .6rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .item:last-child { border-bottom: 0; } .item small { color: var(--muted); display: block; font-size: .78rem; }
+  .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .4rem; } .acciones .btn { margin-top: 0; }
+  /* barra inferior (móvil) */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(29,52,44,.08); }
+  nav.tabs a { flex: 1; padding: .45rem .3rem .6rem; font-size: .72rem; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; border-top: 3px solid transparent; cursor: pointer; }
+  nav.tabs a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  nav.tabs a.on { color: var(--green); border-top-color: var(--green); font-weight: 700; }
+  @media (min-width: 720px) {
+    body { padding-bottom: 2rem; }
+    .navlinks { display: flex; } nav.tabs { display: none; }
+    .hero { grid-template-columns: 1.05fr 1fr; } .hero-photo { min-height: 17rem; }
+    .catalogo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wa { width: auto; }
+    main.estrecho { max-width: 40rem; }
+  }
+  :focus-visible { outline: 3px solid #246c8c; outline-offset: 3px; }
 </style>
 
 </head>
 <body>
-<header>
-  <div class="logo">DVE</div>
-  <div>
-    <h1>Directorio de Ventas Estudiantil</h1>
-    <div class="ver" id="version">Piloto · PMV v1.0</div>
-  </div>
-</header>
+<div class="shell nav">
+  <div class="brand"><span class="logo">DVE</span><span>Directorio de Ventas Estudiantil<small class="ver" id="version">Piloto · PMV v1.1</small></span></div>
+  <div class="navlinks"><a data-v="comprar" class="on">Explorar</a><a data-v="vender">Vender hoy</a><a data-v="bina">Bina</a></div>
+</div>
 <div class="modo" id="modo" hidden>MODO DEMOSTRACIÓN · sin base conectada · datos ficticios</div>
 
 <!-- ============ VISTA 1 · COMPRAR ============ -->
-<section class="vista on" id="v-comprar">
-<div class="hero"><div class="hero-in">
-  <div>
-    <h2>Lo que se vende hoy en tu campus, en un solo lugar</h2>
-    <p>Qué, cuánto, dónde y hasta qué hora. Lo publican estudiantes, lo revisa la bina y apartas por WhatsApp.</p>
+<section class="vista on" id="v-comprar"><div class="shell">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Hoy en tu campus</p>
+      <h1>¿Qué se vende hoy en el campus?</h1>
+      <p>Comida, bebidas y postres de estudiantes. Consulta el precio, dónde recogerlo y hasta qué hora; aparta por WhatsApp.</p>
+      <button class="cta" id="btnVerOfertas">Ver ofertas</button>
+    </div>
+    <div class="hero-photo" role="img" aria-label="Fotografía ilustrativa de comida"><span>Imagen ilustrativa</span></div>
   </div>
-  <svg viewBox="0 0 120 120" aria-hidden="true">
-    <rect x="14" y="52" width="92" height="50" rx="8" fill="#fff" opacity=".16"/>
-    <path d="M10 54 L22 30 H98 L110 54 Z" fill="#fff" opacity=".9"/>
-    <path d="M10 54 h100" stroke="#fff" stroke-width="2"/>
-    <g fill="#1E63C9"><rect x="18" y="38" width="16" height="16" rx="2" opacity=".25"/><rect x="52" y="38" width="16" height="16" rx="2" opacity=".25"/><rect x="86" y="38" width="16" height="16" rx="2" opacity=".25"/></g>
-    <rect x="24" y="62" width="34" height="40" rx="4" fill="#fff" opacity=".95"/>
-    <rect x="66" y="62" width="34" height="26" rx="4" fill="#fff" opacity=".95"/>
-    <circle cx="41" cy="78" r="9" fill="#FFEDD5"/><path d="M34 78 q7 -9 14 0 q-7 6 -14 0z" fill="#E0484B"/>
-    <rect x="72" y="68" width="22" height="6" rx="3" fill="#D5E3F9"/><rect x="72" y="78" width="14" height="6" rx="3" fill="#D5E3F9"/>
-    <circle cx="96" cy="100" r="11" fill="#25D366"/><path d="M90 104 l2-4 a6 6 0 1 1 3 3z" fill="#fff"/>
-  </svg>
-</div></div>
-<div class="pasos">
-  <div class="paso"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6"/></svg><b>1 · Publica</b>El vendedor llena un formulario de un minuto.</div>
-  <div class="paso"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>2 · Se revisa</b>La bina confirma que esté completo y lo publica.</div>
-  <div class="paso"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><b>3 · Apartas</b>Tocas el botón y le escribes por WhatsApp.</div>
-</div>
-<main>
-  <button class="actualizar" id="btnActualizar">Actualizar</button>
-  <h2 style="margin-top:10px">Hoy en el campus</h2>
-  <p class="sub" id="subtitulo">Ofertas vigentes, revisadas por la bina.</p>
+  <div class="pasos">
+    <div class="paso"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6"/></svg><b>1 · Publica</b>El vendedor llena un formulario de un minuto.</div>
+    <div class="paso"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>2 · Se revisa</b>La bina confirma que esté completo y lo publica.</div>
+    <div class="paso"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><b>3 · Apartas</b>Tocas el botón y le escribes por WhatsApp.</div>
+  </div>
+  <div class="list-heading" id="ofertas"><div><h2>Ofertas de hoy</h2><p id="subtitulo">Ofertas vigentes, revisadas por la bina.</p></div><button class="actualizar" id="btnActualizar">Actualizar</button></div>
   <div class="filtros" id="filtros">
     <button class="filtro on" data-f="todo">Todo</button><button class="filtro" data-f="comida">Comida</button><button class="filtro" data-f="bebida">Bebidas</button><button class="filtro" data-f="otro">Otros</button>
   </div>
-  <div id="listado"><div class="vacio">Cargando ofertas…</div></div>
-  <p class="aviso-pie" style="font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.4">Al tocar «Apartar por WhatsApp» se abre un chat con el vendedor; su número no se muestra en esta página. El DVE no verifica productos ni pagos: la compra se acuerda entre estudiantes. Las ofertas marcadas <b>DEMO</b> son de demostración, no ventas reales.</p>
+  <div id="listado" class="catalogo"><div class="vacio">Cargando ofertas…</div></div>
+  <p class="aviso-pie">Al tocar «Apartar por WhatsApp» se abre un chat con el vendedor; su número no se muestra en esta página. El DVE no verifica productos ni pagos: la compra se acuerda entre estudiantes. Las ofertas marcadas <b>DEMO</b> son de demostración, no ventas reales. La fotografía del encabezado es ilustrativa.</p>
   <p class="pie">DVE es un proyecto estudiantil independiente (Integradora 10° A, Bina 01). No es un servicio oficial de la universidad. Piloto: UTHH.</p>
-</main>
-</section>
+</div></section>
 
 <!-- ============ VISTA 2 · VENDER (código + PIN) ============ -->
-<section class="vista" id="v-vender">
-<main>
+<section class="vista" id="v-vender"><div class="shell"><main class="estrecho">
   <h2>Publica tu venta de hoy</h2>
   <p class="sub">Solo lo necesario: qué, cuánto, dónde y hasta qué hora. Tu WhatsApp no se muestra en el listado.</p>
   <div class="ident">
@@ -154,12 +165,10 @@
   <p class="sub">Aquí ves si ya se publicó. Si se te acaba antes de la hora, retírala.</p>
   <div class="panel" id="misOfertas"><span style="font-size:13px;color:var(--muted)">Escribe tu código y PIN y toca «Ver mis ofertas».</span></div>
   <button class="btn sec" id="btnMis">Ver mis ofertas</button>
-</main>
-</section>
+</main></div></section>
 
 <!-- ============ VISTA 3 · BINA (clave del equipo) ============ -->
-<section class="vista" id="v-bina">
-<main>
+<section class="vista" id="v-bina"><div class="shell"><main class="estrecho">
   <h2>Revisión de la bina</h2>
   <p class="sub">Operación manual declarada: la bina revisa cada oferta antes de publicarla y anota la ayuda.</p>
   <div class="ident">
@@ -170,10 +179,9 @@
     <button class="btn sec" id="btnEntrarBina">Entrar</button>
   </div>
   <div id="panelBina"></div>
-</main>
-</section>
+</main></div></section>
 
-<nav>
+<nav class="tabs">
   <a data-v="comprar" class="on"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h11l2-8H7M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>Comprar</a>
   <a data-v="vender"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Vender hoy</a>
   <a data-v="bina"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Bina</a>
@@ -238,8 +246,8 @@ if (SUPABASE_URL && SUPABASE_KEY) {
 }
 
 /* ---------- Navegación entre vistas ---------- */
-document.querySelectorAll("nav a").forEach((a) => a.onclick = () => {
-  document.querySelectorAll("nav a").forEach((x) => x.classList.toggle("on", x === a));
+document.querySelectorAll("nav.tabs a, .navlinks a").forEach((a) => a.onclick = () => {
+  document.querySelectorAll("nav.tabs a, .navlinks a").forEach((x) => x.classList.toggle("on", x.dataset.v === a.dataset.v));
   document.querySelectorAll("section.vista").forEach((s) => s.classList.toggle("on", s.id === "v-" + a.dataset.v));
   window.scrollTo(0, 0);
   if (a.dataset.v === "comprar") cargarListado();
@@ -261,12 +269,14 @@ function categoria(producto) {
 }
 const ILUSTRACION_VACIO = '<svg viewBox="0 0 72 72"><rect x="10" y="22" width="52" height="38" rx="6"/><path d="M10 30h52M22 22v-6h28v6M28 44h16"/></svg>';
 let filtroActivo = "todo", ultimas = [];
+const NOMBRE_CAT = { comida: "Comida", dulce: "Postres", bebida: "Bebidas", otro: "Otros" };
 function tarjeta(o) {
   const cat = categoria(o.producto), esDemo = /^demo/i.test(o.codigo || "");
-  return '<div class="card" data-cat="' + cat + '"><div class="tile">' + ICONOS[cat] + '</div><div class="cuerpo"><h3>' + escapar(o.producto) +
-    '<span class="precio">$' + escapar(o.precio) + '</span></h3><div class="chips"><span class="chip">' + escapar(o.lugar) + '</span><span class="chip hora">hasta ' + escapar(o.cierre) +
-    '</span><span class="chip">Vendedor ' + escapar(o.codigo) + "</span>" + (esDemo ? '<span class="chip demo">DEMO</span>' : "") + "</div></div>" +
-    '<button class="wa" data-apartar="' + o.id + '">Apartar por WhatsApp</button></div>';
+  return '<div class="card" data-cat="' + cat + '"><div class="card-photo">' + ICONOS[cat] + '</div><div class="card-body">' +
+    '<div class="category"><span>' + NOMBRE_CAT[cat] + '</span>' + (esDemo ? '<span class="demo">DEMO</span>' : "") + '</div>' +
+    '<h3>' + escapar(o.producto) + '</h3><div class="price">$' + escapar(o.precio) + ' MXN</div>' +
+    '<div class="meta">' + escapar(o.lugar) + ' · Cierre <b>' + escapar(o.cierre) + '</b> · Vendedor ' + escapar(o.codigo) + '</div>' +
+    '<button class="wa" data-apartar="' + o.id + '">Apartar por WhatsApp</button></div></div>';
 }
 function pintarListado(ofertas) {
   ultimas = ofertas;
@@ -287,6 +297,7 @@ async function cargarListado() {
   catch (e) { $("listado").innerHTML = '<div class="error">No se pudo cargar el listado. Revisa tu conexión o inténtalo en un momento.<br><small>' + escapar(e.message) + "</small></div>"; }
 }
 $("btnActualizar").onclick = cargarListado;
+$("btnVerOfertas").onclick = () => $("ofertas").scrollIntoView({ behavior: "smooth", block: "start" });
 document.querySelectorAll(".filtro").forEach((b) => b.onclick = () => { filtroActivo = b.dataset.f; document.querySelectorAll(".filtro").forEach((x) => x.classList.toggle("on", x === b)); pintarListado(ultimas); });
 
 /* ---------- Vista 2 · Vender ---------- */
